@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b76">
+<meta name="description" content="فهمینو؛ دستیار هوشمند یادگیری و تمرین درسی">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>فهمینو | دستیار هوشمند یادگیری</title>
+<style>
+:root{--navy:#173b76;--blue:#3478e5;--pale:#edf4ff;--ink:#18243a;--muted:#71809a;--line:#e5ebf4;--bg:#f6f8fc}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{background:#fff;border-left:1px solid var(--line);padding:20px 15px;display:flex;flex-direction:column;gap:17px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 15px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#4d91ff,#173b76);display:grid;place-items:center;color:#fff;font-size:23px}
+.brand strong{font-size:21px;color:var(--navy)}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.new{border:0;background:var(--navy);color:#fff;border-radius:12px;padding:13px;font:inherit;cursor:pointer}.section-label{font-size:11px;color:#9aa6b8;padding:4px 9px}
+.subjects{display:grid;gap:6px}.subject{border:1px solid transparent;background:transparent;text-align:right;padding:10px;border-radius:10px;color:#45536b;font:inherit;cursor:pointer}.subject:hover,.subject.active{background:var(--pale);border-color:#dce9ff;color:var(--navy)}.subject span{display:inline-block;width:26px}
+.history{display:grid;gap:6px}.history button{border:0;background:transparent;text-align:right;padding:9px;color:#66738a;font:inherit;border-radius:8px;cursor:pointer;font-size:12px}
+.side-note{margin-top:auto;background:#f3f7ff;border-radius:13px;padding:12px;color:#62718b;font-size:11px;line-height:1.9}
+main{display:flex;flex-direction:column;min-width:0;height:100vh}.topbar{height:65px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px}.topbar b{font-size:14px}.badge{font-size:11px;color:#26734c;background:#eaf8f0;padding:7px 11px;border-radius:20px}
+.content{width:min(850px,100%);margin:0 auto;flex:1;display:flex;flex-direction:column;padding:22px 22px 15px;overflow:hidden}
+.welcome{text-align:center;margin:auto auto 20px;max-width:600px}.welcome-icon{margin:0 auto 14px;width:68px;height:68px;border-radius:22px;background:linear-gradient(145deg,#e4efff,#fff);display:grid;place-items:center;font-size:34px;border:1px solid #dce9ff}
+h1{font-size:27px;color:var(--navy);margin:0 0 10px}.welcome p{font-size:13px;color:var(--muted);line-height:2;margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px auto 0;max-width:550px}.card{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px;text-align:right;cursor:pointer;color:#34435d;font:inherit;font-size:12px}.card:hover{border-color:#a9c8ff}.card b{display:block;margin-bottom:6px;color:var(--navy);font-size:13px}
+.messages{display:none;overflow:auto;flex:1;padding:6px 2px 18px;gap:15px;flex-direction:column}.msg{max-width:82%;padding:13px 15px;border-radius:16px;font-size:13px;line-height:2;white-space:pre-wrap}.user{align-self:flex-start;background:#e8f1ff;border:1px solid #d9e8ff;border-bottom-right-radius:5px}.bot{align-self:flex-end;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}.bot-label{font-size:10px;color:var(--blue);font-weight:bold;margin-bottom:5px}.attached{max-width:160px;display:block;border-radius:9px;margin-top:8px}
+.composer-wrap{background:var(--bg);padding-top:9px}.composer{background:#fff;border:1px solid #dfe6f0;border-radius:17px;padding:10px;box-shadow:0 8px 25px #1d3d6b0a}
+textarea{width:100%;border:0;outline:0;resize:none;min-height:48px;max-height:130px;font:13px Tahoma;padding:8px;color:var(--ink)}.tools{display:flex;align-items:center;gap:8px}.tool{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;color:#61718b;cursor:pointer;font:12px Tahoma}.send{margin-right:auto;background:var(--blue);color:#fff;border:0;border-radius:11px;padding:10px 18px;font:12px Tahoma;cursor:pointer}.send:disabled{opacity:.45;cursor:not-allowed}.hint{text-align:center;color:#9aa5b5;font-size:10px;padding:8px 0 0}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{display:none}main{height:100dvh}.topbar{padding:0 15px}.content{padding:16px 13px 10px}.msg{max-width:94%}.welcome{margin-top:auto}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="brand"><div class="logo">ف</div><div><strong>فهمینو</strong><small>دستیار هوشمند یادگیری</small></div></div>
+<button class="new" id="newChat">＋ گفت‌وگوی جدید</button>
+<div><div class="section-label">درس‌ها</div><div class="subjects">
+<button class="subject active" data-subject="عمومی"><span>✨</span>همه درس‌ها</button>
+<button class="subject" data-subject="ریاضی"><span>📐</span>ریاضی</button><button class="subject" data-subject="علوم"><span>🔬</span>علوم</button>
+<button class="subject" data-subject="فارسی"><span>📖</span>فارسی</button><button class="subject" data-subject="عربی"><span>🗣️</span>عربی</button>
+<button class="subject" data-subject="انگلیسی"><span>🔤</span>انگلیسی</button><button class="subject" data-subject="مطالعات اجتماعی"><span>🌍</span>مطالعات اجتماعی</button>
+</div></div>
+<div><div class="section-label">گفت‌وگوهای اخیر</div><div class="history" id="history"><button>هنوز گفت‌وگویی نیست</button></div></div>
+<div class="side-note">💡 فهمینو کمک می‌کند درس را بهتر یاد بگیری. پاسخ‌ها را با کتاب درسی و راهنمای معلم بررسی کن.</div>
+</aside>
+<main><header class="topbar"><b>فضای یادگیری</b><span class="badge">● نسخه اولیه</span></header>
+<section class="content">
+<div class="welcome" id="welcome"><div class="welcome-icon">🎓</div><h1>سلام! به فهمینو خوش اومدی</h1>
+<p>سؤالت درباره درس‌ها رو بپرس، تمرین حل کن یا برای امتحان آماده شو.</p>
+<div class="cards">
+<button class="card" data-prompt="این مبحث ریاضی را ساده و مرحله‌به‌مرحله توضیح بده."><b>📐 آموزش ریاضی</b>یادگیری با مثال ساده</button>
+<button class="card" data-prompt="از درس علوم برایم چند سؤال امتحانی طراحی کن."><b>🔬 نمونه‌سؤال علوم</b>تمرین برای امتحان</button>
+<button class="card" data-prompt="یک متن انگلیسی کوتاه و ساده با ترجمه فارسی بنویس."><b>🔤 تمرین انگلیسی</b>متن و معنی واژه‌ها</button>
+<button class="card" data-prompt="از من یک آزمون چهارگزینه‌ای کوتاه بگیر."><b>📝 آزمون کوتاه</b>سنجش آموخته‌ها</button>
+</div></div>
+<div class="messages" id="messages"></div>
+<div class="composer-wrap"><div class="composer"><textarea id="prompt" placeholder="سؤالت رو اینجا بنویس..." rows="2"></textarea>
+<div class="tools"><label class="tool" for="imageInput">＋ ارسال عکس</label><input id="imageInput" type="file" accept="image/*" hidden><span id="fileName" style="font-size:10px;color:#7b8aa2"></span><button class="send" id="send" disabled>ارسال ↑</button></div></div>
+<div class="hint">نسخه اولیه فهمینو — پاسخ هوشمند پس از اتصال امن سرویس هوش مصنوعی فعال می‌شود.</div></div>
+</section></main></div>
+<script>
+const $=id=>document.getElementById(id), box=$('prompt'), send=$('send'), messages=$('messages'), welcome=$('welcome'), fileInput=$('imageInput');
+let subject='عمومی', file=null;
+function update(){send.disabled=!box.value.trim()&&!file}
+box.addEventListener('input',update);
+document.querySelectorAll('.subject').forEach(b=>b.onclick=()=>{document.querySelectorAll('.subject').forEach(x=>x.classList.remove('active'));b.classList.add('active');subject=b.dataset.subject;box.placeholder='سؤالت درباره '+subject+' رو بنویس...';box.focus()});
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{box.value=b.dataset.prompt;update();box.focus()});
+fileInput.onchange=()=>{file=fileInput.files[0]||null;$('fileName').textContent=file?'📎 '+file.name:'';update()};
+$('newChat').onclick=()=>{messages.innerHTML='';messages.style.display='none';welcome.style.display='block';box.value='';file=null;$('fileName').textContent='';update()};
+function add(text,kind,img){let e=document.createElement('div');e.className='msg '+kind;if(kind==='bot'){let l=document.createElement('div');l.className='bot-label';l.textContent='فهمینو';e.append(l)}let p=document.createElement('div');p.textContent=text;e.append(p);if(img){let im=document.createElement('img');im.src=img;im.className='attached';e.append(im)}messages.append(e);messages.scrollTop=messages.scrollHeight}
+function submit(){let text=box.value.trim();if(!text&&!file)return;welcome.style.display='none';messages.style.display='flex';let img=file?URL.createObjectURL(file):null;add((text||'لطفاً این عکس را بررسی کن.')+'\\nدرس: '+subject,'user',img);let answer=file?'عکس دریافت شد. برای خواندن و حل واقعی تصویر باید سرویس هوش مصنوعی به فهمینو متصل شود.':'پیامت دریافت شد! این نسخه فعلاً نمایشی است و هنوز به هوش مصنوعی متصل نیست. در مرحله بعد اتصال امن هوش مصنوعی را انجام می‌دهیم تا پاسخ‌های واقعی و مرحله‌به‌مرحله ارائه شود.';box.value='';file=null;fileInput.value='';$('fileName').textContent='';update();setTimeout(()=>add(answer,'bot'),300);let old=$('history').querySelector('button');if(old&&old.textContent==='هنوز گفت‌وگویی نیست')old.remove();let h=document.createElement('button');h.textContent=text.slice(0,26)||'پرسش تصویری';$('history').prepend(h)}
+send.onclick=submit;box.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!send.disabled)submit()}};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
